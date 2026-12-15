@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires yt-dlp, ffmpeg with libass, and an Indonesian text-to-speech voice. Designed for Muse on Linux or macOS.
 metadata:
   author: Yasir alsundawi
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # NR SPORT Viral Clip
@@ -65,11 +65,18 @@ moments depends on it.
   language compete with the narration.
 - Burn Indonesian captions that match the narration, large enough to
   read on a phone, clear of the platform's bottom UI area.
+- Time every caption line from the actual recorded narration audio for
+  that line. Never stretch a caption across the whole video segment:
+  when the voice finishes early, the text must finish with it, so voice
+  and text stay in sync at every second of the clip.
 
 ### 5. Brand it like a channel
 
 - Place the channel logo in a corner at a consistent size and position
   across every clip. Do not add any other watermark or credit line.
+- Keep the corner badge small. When it covers a broadcaster's corner
+  logo area, size the badge to that area only — no larger than the
+  logo it replaces, so it never dominates the frame.
 - Put the branded outro at the end (about 3 seconds), never as an
   intro — the hook must be the first thing a viewer sees.
 - Make the cover from the hook moment: big readable score, player
@@ -80,8 +87,13 @@ moments depends on it.
 - Check the final file with ffprobe: 1080x1920, expected duration,
   audio present.
 - Extract frames at the start, middle, and end and actually look at
-  them: captions readable, logo clean, no black bars, no leftover
-  third-party watermark.
+  them: captions readable, logo clean and small, no black bars, no
+  leftover third-party watermark.
+- Spot-check voice/text sync at a mid-clip second, not only at the
+  start: the caption on screen must be the line being spoken then.
+- If the master file is heavy for chat delivery (roughly over 30 MB),
+  also deliver a lightweight 720x1280 version at the same duration so
+  it opens and uploads smoothly from a phone.
 - Decode the whole file once to catch corrupt frames.
 - State plainly anything you could not verify, such as lip sync or
   exact crowd audio levels.
